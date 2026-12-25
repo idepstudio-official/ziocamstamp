@@ -15,8 +15,8 @@ android {
         applicationId = "com.idepstudio.ziocamstamp"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.0.7"
+        versionCode = 8
+        versionName = "1.0.8"
 
         val updateConfigUrl = (project.findProperty("ZIO_UPDATE_CONFIG_URL") as String?)
             ?: "https://raw.githubusercontent.com/idepstudio-official/ziocamstamp/main/version.json"

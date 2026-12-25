@@ -1,5 +1,9 @@
 package com.idepstudio.ziocamstamp.core.navigation
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -31,12 +35,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -94,6 +101,23 @@ fun ZioAppShell() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val context = LocalContext.current
+
+    // Auto-enable sensor-based horizontal/portrait rotation on Camera even when system Auto-Rotate is OFF
+    LaunchedEffect(currentRoute) {
+        val activity = context.findActivity() ?: return@LaunchedEffect
+        activity.requestedOrientation = if (currentRoute == ZioRoutes.CAMERA) {
+            ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            context.findActivity()?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
 
     val showBottomBar = BottomNavTab.entries.any { it.route == currentRoute } &&
         !(currentRoute == ZioRoutes.CAMERA && isLandscape)
@@ -179,6 +203,15 @@ fun ZioAppShell() {
             }
         }
     }
+}
+
+private fun Context.findActivity(): Activity? {
+    var cur: Context? = this
+    while (cur is ContextWrapper) {
+        if (cur is Activity) return cur
+        cur = cur.baseContext
+    }
+    return null
 }
 
 private fun NavHostController.navigateTopLevel(route: String) {

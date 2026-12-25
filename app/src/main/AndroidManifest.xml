@@ -26,6 +26,7 @@
         android:theme="@style/Theme.ZioCamStamp">
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:theme="@style/Theme.ZioCamStamp">
             <intent-filter>

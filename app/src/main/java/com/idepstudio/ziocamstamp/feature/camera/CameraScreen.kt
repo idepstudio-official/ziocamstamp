@@ -8,6 +8,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.RenderEffect
 import android.media.MediaActionSound
 import android.os.Build
+import android.view.OrientationEventListener
 import android.view.Surface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -298,10 +299,34 @@ private fun LiveCameraXView(
 
     var boundCamera by remember { mutableStateOf<Camera?>(null) }
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
+    var previewUseCaseRef by remember { mutableStateOf<Preview?>(null) }
     var focusPoint by remember { mutableStateOf<Offset?>(null) }
     var showShutterFlash by remember { mutableStateOf(false) }
     var showFilterPicker by remember { mutableStateOf(false) }
     var showActivityPicker by remember { mutableStateOf(false) }
+
+    // Keep CameraX capture & preview targetRotation accurate across Portrait, Landscape-Left & Landscape-Right
+    DisposableEffect(context) {
+        val listener = object : OrientationEventListener(context) {
+            override fun onOrientationChanged(orientation: Int) {
+                if (orientation == ORIENTATION_UNKNOWN) return
+                val rotation = when (orientation) {
+                    in 45..134 -> Surface.ROTATION_270
+                    in 135..224 -> Surface.ROTATION_180
+                    in 225..314 -> Surface.ROTATION_90
+                    else -> Surface.ROTATION_0
+                }
+                imageCapture?.targetRotation = rotation
+                previewUseCaseRef?.targetRotation = rotation
+            }
+        }
+        if (listener.canDetectOrientation()) {
+            listener.enable()
+        }
+        onDispose {
+            listener.disable()
+        }
+    }
 
     val isManualActive = uiState.timestampConfig.mode != TimestampMode.LIVE ||
         uiState.timestampConfig.useManualLocation
@@ -389,6 +414,7 @@ private fun LiveCameraXView(
 
                 boundCamera = camera
                 imageCapture = captureUseCase
+                previewUseCaseRef = previewUseCase
                 viewModel.onCameraBound(cameraProvider, camera.cameraInfo)
             }.onFailure { err ->
                 viewModel.onCameraBindError(err.localizedMessage ?: "Gagal menginisialisasi kamera")

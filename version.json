@@ -1,8 +1,8 @@
 {
-  "min_version_code": 7,
-  "latest_version_code": 7,
-  "latest_version_name": "1.0.7",
+  "min_version_code": 8,
+  "latest_version_code": 8,
+  "latest_version_name": "1.0.8",
   "force_update": true,
   "download_url": "https://play.google.com/store/apps/details?id=com.idepstudio.ziocamstamp",
-  "changelog": "Edisi Produksi Full Access: Pengaturan Label Kegiatan & Laporan di Studio (ON/OFF, 5 Model tampilan dengan live preview, dan pengaturan transparansi), dukungan penuh dwibahasa Indonesia & English (switcher cepat ID/EN di Home & Pengaturan), serta optimasi stabilitas final."
+  "changelog": "Mode Horizontal Kamera Otomatis saat ponsel dimiringkan (tetap bekerja meski Auto-Rotate sistem ponsel dimatikan), rotasi sensor mulus tanpa kedip, Studio Label Kegiatan 5 Model, serta dukungan penuh dwibahasa ID & EN."
 }
