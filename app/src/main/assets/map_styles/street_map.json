@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "ZioCamStamp Street Map Pro",
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "layers": [
+    { "id": "bg", "type": "background", "paint": { "background-color": "#F2EFE9" } },
+    { "id": "landuse_residential", "type": "fill", "source": "openmaptiles", "source-layer": "landuse", "filter": ["in", "class", "residential", "suburb", "neighbourhood"], "paint": { "fill-color": "#EAE6DF", "fill-opacity": 0.7 } },
+    { "id": "landuse_commercial", "type": "fill", "source": "openmaptiles", "source-layer": "landuse", "filter": ["in", "class", "commercial", "retail", "industrial"], "paint": { "fill-color": "#E6DFD5", "fill-opacity": 0.65 } },
+    { "id": "park", "type": "fill", "source": "openmaptiles", "source-layer": "park", "paint": { "fill-color": "#C8E6C0" } },
+    { "id": "landcover_wood", "type": "fill", "source": "openmaptiles", "source-layer": "landcover", "filter": ["in", "class", "wood", "grass"], "paint": { "fill-color": "#D4EBC8", "fill-opacity": 0.7 } },
+    { "id": "water", "type": "fill", "source": "openmaptiles", "source-layer": "water", "paint": { "fill-color": "#9CC9EC" } },
+    { "id": "waterway", "type": "line", "source": "openmaptiles", "source-layer": "waterway", "paint": { "line-color": "#8BBCE3", "line-width": 2.0 } },
+    { "id": "building", "type": "fill", "source": "openmaptiles", "source-layer": "building", "paint": { "fill-color": "#DFDBD3", "fill-outline-color": "#C6C1B7" } },
+    { "id": "railway", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["==", "class", "rail"], "paint": { "line-color": "#94A3B8", "line-width": 1.4, "line-dasharray": [3, 3] } },
+    { "id": "road_alley_casing", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "service", "path", "track", "pedestrian", "living_street"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#D2CCC2", "line-width": 2.4 } },
+    { "id": "road_minor_casing", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "minor", "residential", "unclassified"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#C7C0B5", "line-width": 4.0 } },
+    { "id": "road_secondary_casing", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "secondary", "tertiary"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#D9A84E", "line-width": 5.4 } },
+    { "id": "road_primary_casing", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "primary", "trunk", "motorway"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#C97A18", "line-width": 6.8 } },
+    { "id": "road_alley", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "service", "path", "track", "pedestrian", "living_street"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#FFFFFF", "line-width": 1.5 } },
+    { "id": "road_minor", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "minor", "residential", "unclassified"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#FFFFFF", "line-width": 2.6 } },
+    { "id": "road_secondary", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "secondary", "tertiary"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#FFE799", "line-width": 3.8 } },
+    { "id": "road_primary", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "primary", "trunk", "motorway"], "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#F8B24B", "line-width": 4.8 } },
+    {
+      "id": "road_label_minor",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 13,
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5
+      },
+      "paint": { "text-color": "#334155", "text-halo-color": "#FFFFFF", "text-halo-width": 1.8 }
+    },
+    {
+      "id": "road_label_major",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "filter": ["in", "class", "primary", "secondary", "tertiary", "trunk", "motorway"],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 11.5
+      },
+      "paint": { "text-color": "#0F172A", "text-halo-color": "#FFFFFF", "text-halo-width": 2.0 }
+    },
+    {
+      "id": "poi_label",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "minzoom": 12,
+      "layout": {
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10
+      },
+      "paint": { "text-color": "#1E3A8A", "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 }
+    },
+    {
+      "id": "place_label",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "layout": {
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 12.5
+      },
+      "paint": { "text-color": "#0F172A", "text-halo-color": "#FFFFFF", "text-halo-width": 2.0 }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "ZioCamStamp Minimal Map",
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "layers": [
+    { "id": "bg", "type": "background", "paint": { "background-color": "#141414" } },
+    { "id": "water", "type": "fill", "source": "openmaptiles", "source-layer": "water", "paint": { "fill-color": "#1E2229" } },
+    { "id": "building", "type": "fill", "source": "openmaptiles", "source-layer": "building", "paint": { "fill-color": "#1B1B1E", "fill-outline-color": "#26262A" } },
+    { "id": "road_all", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "paint": { "line-color": "#323236", "line-width": 1.5 } },
+    { "id": "road_main", "type": "line", "source": "openmaptiles", "source-layer": "transportation", "filter": ["in", "class", "primary", "trunk", "motorway"], "paint": { "line-color": "#64646B", "line-width": 2.4 } },
+    {
+      "id": "road_label",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10
+      },
+      "paint": { "text-color": "#E2E8F0", "text-halo-color": "#141414", "text-halo-width": 1.5 }
+    },
+    {
+      "id": "place_label",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "layout": {
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:latin"]],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 11
+      },
+      "paint": { "text-color": "#F5C400", "text-halo-color": "#141414", "text-halo-width": 1.6 }
+    }
+  ]
+}
